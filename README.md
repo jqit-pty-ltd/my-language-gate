@@ -29,7 +29,7 @@ The register is never guessed. You name it, or the repository names it once. Wit
 
 1. **You choose the style.** Name it with a flag, such as `-enterprise`, or bind it once for the repository.
 2. **It rewrites or reviews your copy.** It applies that style's rules and keeps every claim.
-3. **The checker confirms the result.** The same script runs on your machine and in a pipeline. A clean local run gives the verdict the pipeline gives.
+3. **The checker confirms the result.** The same script runs on your machine and in a pipeline, so a clean local run gives the pipeline's verdict.
 
 ### What the Checker Covers
 
