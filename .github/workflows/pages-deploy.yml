@@ -1,0 +1,106 @@
+# pages-deploy - publishes the released page to GitHub Pages, and only after every page file matches its SHA256SUMS line.
+#
+# This file belongs at .github/workflows/pages-deploy.yml in jqit-pty-ltd/my-language-gate (T-3656). The owner's pull request puts it there; a copy kept
+# byte for byte sits in jqit-agentkit (scripts/promotion/pages-deploy-workflow.fixture.yml) for the selftest to read.
+#
+# The one trigger is a release, published or edited. A release made by the owner's promotion command carries the page files, the NOTICE and the SHA256SUMS list
+# as assets. Editing the notes of a release deploys it too, so the first deploy of a release that was published before this file was on main is an edit of its notes.
+# A draft release and a prerelease deploy nothing. There is no push, pull request, schedule or manual trigger, and no branch is ever deployed.
+#
+# Two jobs, each with the least permission it needs:
+#   verify - contents: read. Downloads the release assets with the runner's own token, checks each page file and the NOTICE against its SHA256SUMS line,
+#            and builds the Pages artifact from the checked files only. Any mismatch stops here and nothing is deployed.
+#   deploy - pages: write and id-token: write, in the github-pages environment, and nothing else. It deploys the artifact the verify job made.
+name: pages-deploy
+
+on:
+  release:
+    types: [published, edited]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: ${{ github.event.release.draft == false && github.event.release.prerelease == false }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Download the release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir release-assets
+          gh release download "$RELEASE_TAG" --repo "$REPOSITORY" --dir release-assets
+
+      - name: Check every page file against SHA256SUMS and stage the checked files
+        env:
+          ASSETS_DIR: release-assets
+          PAGES_DIR: pages
+        run: |
+          set -euo pipefail
+          fail() { echo "REFUSED: $1" >&2; exit 1; }
+          sums="$ASSETS_DIR/SHA256SUMS"
+          [ -f "$sums" ] || fail "the release has no SHA256SUMS list"
+          [ -s "$sums" ] || fail "the SHA256SUMS list is empty"
+          declare -A listed=()
+          while IFS= read -r line || [ -n "$line" ]; do
+            [ -n "$line" ] || continue
+            if [[ "$line" =~ ^([0-9a-f]{64})\ \ ([A-Za-z0-9][A-Za-z0-9._-]*)$ ]]; then
+              [ -z "${listed[${BASH_REMATCH[2]}]:-}" ] || fail "the SHA256SUMS list has two lines for ${BASH_REMATCH[2]}"
+              listed["${BASH_REMATCH[2]}"]="${BASH_REMATCH[1]}"
+            else
+              fail "the SHA256SUMS list has a line that is not a SHA-256 and a file name"
+            fi
+          done < "$sums"
+          [ "${#listed[@]}" -gt 0 ] || fail "the SHA256SUMS list has no usable line"
+          pages=()
+          for f in "$ASSETS_DIR"/*.html; do
+            if [ -f "$f" ]; then pages+=("$(basename "$f")"); fi
+          done
+          [ "${#pages[@]}" -gt 0 ] || fail "the release has no page file"
+          [ -f "$ASSETS_DIR/NOTICE" ] || fail "the release has no NOTICE"
+          for name in "${!listed[@]}"; do
+            case "$name" in
+              *.html) [ -f "$ASSETS_DIR/$name" ] || fail "$name is listed in SHA256SUMS and is not in the release" ;;
+            esac
+          done
+          for name in "${pages[@]}" NOTICE; do
+            [ -n "${listed[$name]:-}" ] || fail "$name has no line in SHA256SUMS"
+            actual=$(sha256sum "$ASSETS_DIR/$name" | cut -d ' ' -f 1)
+            [ "$actual" = "${listed[$name]}" ] || fail "$name does not match its SHA256SUMS line"
+          done
+          mkdir -p "$PAGES_DIR"
+          for name in "${pages[@]}" NOTICE; do
+            cp "$ASSETS_DIR/$name" "$PAGES_DIR/$name"
+          done
+          echo "checked and staged: ${pages[*]} NOTICE"
+
+      - name: Make the Pages artifact from the checked files
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: pages
+
+  deploy:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy the checked artifact to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

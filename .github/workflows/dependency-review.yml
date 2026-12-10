@@ -1,0 +1,22 @@
+# The repository's dependency audit on a change. It fails a pull request that adds a dependency with a known high or critical vulnerability. The standing
+# alerts and the weekly update pull requests are the repository's own settings and dependabot.yml.
+name: dependency-review
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  # Decision 2026-12-03#legion7-045 and owner ruling 2026-12-03#legion7-041: while the repository is private, GitHub's dependency review
+  # is not supported here (dependency graph and GitHub Advanced Security are off), so this job is skipped. It starts running again by itself
+  # on the public switch, when github.event.repository.private becomes false. Nothing else in this file changed.
+  dependency-review:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          fail-on-severity: high
