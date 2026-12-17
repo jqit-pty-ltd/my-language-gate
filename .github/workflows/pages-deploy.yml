@@ -1,7 +1,6 @@
 # pages-deploy - publishes the released page to GitHub Pages, and only after every page file matches its SHA256SUMS line.
 #
-# This file belongs at .github/workflows/pages-deploy.yml in jqit-pty-ltd/my-language-gate (T-3656). The owner's pull request puts it there; a copy kept
-# byte for byte sits in jqit-agentkit (scripts/promotion/pages-deploy-workflow.fixture.yml) for the selftest to read.
+# This file belongs at .github/workflows/pages-deploy.yml in this repository. A byte-for-byte copy sits in the source repository for its selftest to read.
 #
 # The one trigger is a release, published or edited. A release made by the owner's promotion command carries the page files, the NOTICE and the SHA256SUMS list
 # as assets. Editing the notes of a release deploys it too, so the first deploy of a release that was published before this file was on main is an edit of its notes.
