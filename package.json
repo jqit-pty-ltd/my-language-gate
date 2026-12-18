@@ -1,0 +1,18 @@
+{
+  "name": "@jqit/language-spell-check",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The en-AU dictionary spell checker behind jqit:language's en-AU rule (C128). Replaces the regex soft gate; the regex survives only as the fallback when this cannot run.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "spell": "node scripts/spell-check.mjs --list",
+    "selftest": "node scripts/spell-check.selftest.mjs"
+  },
+  "dependencies": {
+    "@cspell/dict-en-au": "1.1.24",
+    "cspell-lib": "10.2.2"
+  }
+}

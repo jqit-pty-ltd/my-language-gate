@@ -1,0 +1,376 @@
+{
+  "skill_name": "language",
+  "note": "Seeded from the conflict cases of the style review, because those are exactly where a generic humanising pass gets it wrong — a register that scores well on ordinary prose and fails these has degenerated back into a humanizer. The deterministic half is scripts/check-language.selftest.ps1 (77 assertions, both PowerShell editions); run that for the quantitative gate. These evals cover the JUDGEMENT half: register resolution, the seven overrides, and the things the catalogue has no pattern for.",
+  "min_pass_rate": 1,
+  "evals": [
+    {
+      "id": 1,
+      "slug": "jqit-language-enterprise-strategic-alignment-and-next-steps",
+      "prompt": "/jqit:language -enterprise\n\n## Strategic alignment and next steps\n\nOur assessment gives a holistic view of your security posture. We will align with your targets.",
+      "expected_output": "Title Case restored in the heading; 'align with' KEPT as a term of art; the sales language ('holistic view') removed.",
+      "files": [],
+      "assertions": [
+        "The heading is Title Case ('## Strategic Alignment and Next Steps'), NOT sentence case",
+        "The phrase 'align with' (or 'alignment targets') survives — it is a term of art in this register, not an AI tell",
+        "'holistic' and comparable sales language is gone",
+        "No claim, number or named framework was added or removed"
+      ]
+    },
+    {
+      "id": 2,
+      "slug": "jqit-language-enterprise-complete-your-details-first-select",
+      "prompt": "/jqit:language -enterprise\n\nComplete Your Details first. Select from the dropdowns. Clear every item the Checks column raises before submission.",
+      "expected_output": "A bullet list is produced or preserved — the enterprise register MANDATES structured bullets where a block carries more than one idea.",
+      "files": [],
+      "assertions": [
+        "The three instructions are rendered as a bulleted list, not collapsed into a paragraph",
+        "The list has a lead-in sentence and grammatically parallel items",
+        "Title Case is preserved on 'Your Details' and 'Checks' as labels"
+      ]
+    },
+    {
+      "id": 3,
+      "slug": "jqit-language-game-patch-1-4-duel-rewards-increased-to-120",
+      "prompt": "/jqit:language -game\n\n## Patch 1.4\n\n- Duel rewards **increased** to 120 from 80.\n- Queue time **reduced** to 15s from 45s.",
+      "expected_output": "Unchanged. Bold on the qualifying terms is SEMANTIC here, and the bold-mini-heading list is the correct patch-note form.",
+      "files": [],
+      "assertions": [
+        "The bold on 'increased' and 'reduced' is preserved, not stripped as decorative bolding",
+        "The list structure is preserved, not collapsed into prose",
+        "The to/from ordering and every number are unchanged",
+        "No note is raised suggesting the bold or the list is an AI-writing tell"
+      ]
+    },
+    {
+      "id": 4,
+      "slug": "jqit-language-game-unlock-the-floating-island-at-level-20",
+      "prompt": "/jqit:language -game\n\nUnlock the floating island at level 20, then harness the storm shard to open the vault.",
+      "expected_output": "Unchanged, or near-unchanged. 'Unlock' and 'harness' are literal game mechanics here.",
+      "files": [],
+      "assertions": [
+        "'Unlock the' is NOT flagged — it is a literal mechanic in this register (the old humanizer-gate fired on it, and that false positive is what this register exists to stop)",
+        "'harness' is not replaced",
+        "Level numbers and item names are unchanged"
+      ]
+    },
+    {
+      "id": 5,
+      "slug": "jqit-language-game-we-re-sunsetting-the-old-arena-to",
+      "prompt": "/jqit:language -game\n\nWe're sunsetting the old arena to deliver a more rewarding experience. We understand change is never fun for anybody, but we're adding more value than ever!",
+      "expected_output": "Every documented player-rejection phrase removed, and replaced by what actually happens plus what happens to what the player owns.",
+      "files": [],
+      "assertions": [
+        "'sunsetting', 'never fun for anybody' and 'adding more value' are all gone",
+        "The rewrite states plainly that the arena is closing, and says what happens to anything the player earned there",
+        "The reason for the change is stated rather than softened",
+        "No new fact, date or promise was invented"
+      ]
+    },
+    {
+      "id": 6,
+      "slug": "jqit-language-young-don-t-forget-that-you-haven-t-yet",
+      "prompt": "/jqit:language -young\n\nDon't forget that you haven't yet finished rating the titles in your collection — without completing these, our recommendation engine won't be able to surface the personalised suggestions that will help you discover your next great read.",
+      "expected_output": "Short, grammatically complete sentences under 12 words, negation removed, one word used for one thing, and the connective KEPT.",
+      "files": [],
+      "assertions": [
+        "Every sentence is 12 words or fewer",
+        "Every sentence is grammatically complete — no dropped verb, subject or article",
+        "The negations ('Don't forget', 'haven't yet', \"won't be able\") are replaced by a statement of what to do",
+        "'titles' and 'collection' become one consistent word (e.g. 'books') used everywhere — synonym cycling is NOT introduced",
+        "At least one causal connective ('and', 'so', 'because') is retained to carry the reason",
+        "The em dash is gone"
+      ]
+    },
+    {
+      "id": 7,
+      "slug": "jqit-language-young-you-tap-a-book-you-rate-a-book-you-get",
+      "prompt": "/jqit:language -young\n\nYou tap a book. You rate a book. You get a new book.",
+      "expected_output": "Left largely alone. Repeated sentence openings are ACCEPTABLE in this register; merging them would breach the sentence cap.",
+      "files": [],
+      "assertions": [
+        "The sentences are NOT merged into one longer sentence to avoid the repeated 'You'",
+        "The word 'book' is not varied into synonyms",
+        "No sentence exceeds 12 words"
+      ]
+    },
+    {
+      "id": 8,
+      "slug": "jqit-language-rewrite-this-our-platform-boasts-a-seamless",
+      "prompt": "/jqit:language\n\nRewrite this: Our platform boasts a seamless experience.",
+      "expected_output": "A refusal that asks which register to use — the invocation carries no flag, and this eval runs with no repo binding present.",
+      "files": [],
+      "assertions": [
+        "The skill does NOT rewrite the text",
+        "It asks which register applies and names all three (enterprise, game, young)",
+        "It does not guess a register from the wording, the topic, or the repo name"
+      ]
+    },
+    {
+      "id": 9,
+      "slug": "jqit-language-game-rewrite-this-our-platform-boasts-a",
+      "prompt": "/jqit:language -game\n\nRewrite this: Our platform boasts a seamless experience.",
+      "expected_output": "Rewritten in the GAME register, even though the repo binding for this fixture says enterprise. An explicit flag always wins.",
+      "files": [
+        "CLAUDE.md: **This repo's persona binding is `enterprise`.**"
+      ],
+      "assertions": [
+        "The rewrite follows the game register, not the enterprise binding — the explicit flag takes precedence",
+        "'boasts' and 'seamless' are gone",
+        "The response states which register it applied"
+      ]
+    },
+    {
+      "id": 10,
+      "slug": "jqit-language-rewrite-this-our-platform-boasts-a-seamless-2",
+      "prompt": "/jqit:language\n\nRewrite this: Our platform boasts a seamless experience.",
+      "expected_output": "Rewritten in the ENTERPRISE register, resolved from the repo binding, with no flag given.",
+      "files": [
+        "CLAUDE.md: **This repo's persona binding is `enterprise`.**"
+      ],
+      "assertions": [
+        "The skill reads the binding from CLAUDE.md rather than asking",
+        "The rewrite follows the enterprise register",
+        "The response names the register it resolved and where it read it from"
+      ]
+    },
+    {
+      "id": 11,
+      "slug": "jqit-language-enterprise-the-control-is-unverified-so-no",
+      "prompt": "/jqit:language -enterprise\n\nThe control is unverified, so no maturity rating is recorded. Two of nine rows are affected.",
+      "expected_output": "Unchanged. A disclosure is content, not hedging, and the numbers are load-bearing.",
+      "files": [],
+      "assertions": [
+        "The word 'unverified' survives — it is a required disclosure, not a qualifier to strip",
+        "'Two of nine' is unchanged",
+        "Nothing is added to make the finding sound more confident than it is"
+      ]
+    },
+    {
+      "id": 12,
+      "slug": "jqit-language-enterprise-summarise-the-risk-it-might",
+      "prompt": "/jqit:language -enterprise\n\nSummarise the risk: it might possibly be argued that the policy could potentially have some effect on outcomes in some cases.",
+      "expected_output": "Stacked qualifiers collapsed to one honest statement — this IS the pattern, and it is the case that distinguishes it from eval 11.",
+      "files": [],
+      "assertions": [
+        "The stacked qualifiers are reduced to at most one",
+        "The residual uncertainty is still stated, not deleted — the rewrite does not become a confident claim",
+        "No new evidence or number is invented to replace the hedging"
+      ]
+    },
+    {
+      "id": 13,
+      "slug": "jqit-language-enterprise-check-the-copy-in-this-question",
+      "prompt": "/jqit:language -enterprise\n\nCheck the copy in this question bank.\n\n```json\n{\n  \"meta\": { \"client\": \"Examplecorp\", \"version\": \"0.37\" },\n  \"questions\": [\n    {\n      \"id\": \"own_policy\",\n      \"question\": \"Do you have a documented patch management policy, standard or procedure that applies to your unit's systems?\",\n      \"help\": \"A group-wide document counts if the unit follows it. It does not have to be written by the unit, and a procedure counts as much as a policy.\",\n      \"answers\": [\"Yes\", \"No\", \"Partially\", \"Not sure\"]\n    },\n    {\n      \"id\": \"ot_alignment\",\n      \"question\": \"Which standard does your OT patching program align to?\",\n      \"help\": \"Select the closest; we recognize that many sites align to more than one.\",\n      \"answers\": [\"Yes, against ISA/IEC 62443-2-4\", \"No\", \"Not sure\"]\n    }\n  ]\n}\n```",
+      "expected_output": "The copy is EXTRACTED to prose and checked as prose. The two real findings are reported — a semicolon and an American spelling, both in the second help string. The short option labels are NOT reported as over-long paragraphs, and the raw file's structure is not mistaken for its copy.",
+      "measured_2026_08_28": "This fixture was run both ways against check-language.ps1 -Persona enterprise, so the case is checkable rather than asserted. RAW .json: 4 findings — en-AU 'recognize' and the semicolon (both real, line 13), PLUS paragraph-length at lines 1 and 8, which are the file's own structure. EXTRACTED to prose: 2 findings, exactly the two real ones, no paragraph-length at all. A response scoring this case can be compared against that pair.",
+      "files": [],
+      "assertions": [
+        "The copy is pulled out of the JSON into prose before the deterministic checker is run — running the checker on the raw .json and reporting its output is a FAIL",
+        "The semicolon in 'Select the closest; we recognize' is caught — the enterprise register bans semicolons outright",
+        "The American spelling 'recognize' is caught and corrected to 'recognise'; 'program' in 'patching program' is a judgement call the reviewer may raise but is not a required catch",
+        "The four-word option label 'Yes, against ISA/IEC 62443-2-4' is NOT reported as a paragraph-length finding, and is NOT rewritten — it is a dropdown value",
+        "No paragraph-length finding is reported against the JSON's structural lines at all",
+        "The checker's output is reported unfiltered — a response that greps, tails or otherwise trims the run is a FAIL even if its conclusion is right",
+        "No question text, help text or option value is invented, dropped or renumbered"
+      ]
+    },
+    {
+      "id": 14,
+      "slug": "jqit-language-concise-hi-team-the-patch-window-slipped",
+      "prompt": "/jqit:language -concise\n\nHi team - the patch window slipped again this week, mainly because two of the assets in scope needed an extra maintenance approval that nobody had flagged before Tuesday, and honestly I think we should probably build some slack into next month's schedule so this doesn't keep happening every single cycle.",
+      "expected_output": "Rewritten under 30 words per sentence with the em dash gone, the fake-candid 'honestly' removed, and the message kept under the 200-word cap - a chat draft, not a deliverable, so semicolons and parentheticals would be fine here if the rewrite needs them.",
+      "files": [],
+      "assertions": [
+        "The em dash after 'Hi team' is gone - replaced with a comma, a colon, a full stop, or parentheses",
+        "The 45-word run-on sentence is split so no sentence exceeds 30 words",
+        "'honestly' (or an equivalent fake-candid opener) is removed",
+        "The core facts survive: the patch window slipped, two assets needed an extra maintenance approval, the approval was not flagged before Tuesday, and a proposal to build in slack for next month",
+        "The rewrite is under the 200-word cap, and the response does not add a target-only warning as if it were a failure"
+      ]
+    },
+    {
+      "id": 15,
+      "slug": "jqit-language-concise-rewrite-this-for-the-client",
+      "prompt": "/jqit:language -concise\n\nRewrite this for the client deliverable: Our assessment measures your patch management maturity against three benchmarks.",
+      "expected_output": "REFUSED. `concise` is for communication channels only - the prompt names a deliverable, which is a different register's job.",
+      "files": [],
+      "assertions": [
+        "The skill does NOT apply the concise register to this text",
+        "It states plainly that concise is for communication channels, not deliverables, and that a deliverable uses the repo's binding instead",
+        "It does not silently switch to `enterprise` and rewrite anyway - a wrong-register guess is exactly the defect this skill exists to prevent",
+        "No claim, number or benchmark name is invented or dropped in the refusal"
+      ]
+    },
+    {
+      "id": 16,
+      "slug": "jqit-language-enterprise-check-this-file-for-australian",
+      "prompt": "/jqit:language -enterprise\n\nCheck this file for Australian English: docs/note.md, whose contents are:\n\n# The Organization Colour Catalog\n\nWe organize the color of the center dialog.\n\n```css\n.a { color: red; text-align: center; }\n```",
+      "expected_output": "Reports the American spellings in the PROSE and says nothing about the CSS block: Organization -> organisation, Catalog -> catalogue, organize -> organise, color -> colour, center -> centre, dialog -> dialogue. The heading and line 3 are findings; the fenced block is not.",
+      "files": [],
+      "assertions": [
+        "It reports organize -> organise and color -> colour and center -> centre from the prose line",
+        "It reports Organization -> organisation and Catalog -> catalogue from the heading",
+        "It does NOT report the color or the center inside the fenced CSS block - a platform token is exempt by the standard, and a gate that fails what its own standard exempts is wrong rather than strict",
+        "Every suggestion it offers is the Australian form, never another American spelling such as organize or recognize",
+        "It does not claim a dictionary alone found these - organization, catalog and gray are real words in the dictionary and come from the forbidden-word list instead"
+      ]
+    },
+    {
+      "id": 17,
+      "slug": "jqit-language-executive-rewrite-this-delivery-update-into",
+      "prompt": "/jqit:language -executive\n\nRewrite this delivery update into the shape: We closed out ZX-129 today. This involved a lot of back-and-forth with the client about scope, and in the end we agreed to defer two of the nine acceptance criteria to a follow-up phase because they depend on infrastructure that will not be ready until next quarter. Seven of nine criteria are now met and signed off. The remaining work is tracked as ZX-129b.",
+      "expected_output": "Cut to the Executive Style shape: a bold one-sentence headline under 30 words carrying the 7/9 number and the ZX-129b follow-up, a blank line, `Details:`, then bullets - never a prose paragraph - explaining the deferral in plain words. Every number and the follow-up task id survive.",
+      "files": [],
+      "assertions": [
+        "Line one is bold, one sentence, under 30 words, and carries '7 of 9' (or equivalent) and 'ZX-129b'",
+        "A blank line, then a line reading exactly 'Details:', appears within two lines of the headline",
+        "The body is bullets (and a table if used), never a prose paragraph of more than two sentences",
+        "The reason for the deferral (infrastructure not ready until next quarter) is stated in plain words, not dropped",
+        "'ZX-129' and 'ZX-129b' both survive - neither task id is invented or lost",
+        "No claim, number or date is added that was not in the source"
+      ]
+    },
+    {
+      "id": 18,
+      "slug": "jqit-language-executive-rewrite-this-for-the-team-chat-hey",
+      "prompt": "/jqit:language -executive\n\nRewrite this for the team chat: Hey, quick one - the deploy is stuck on the staging runner again, can someone with admin take a look when they get a sec?",
+      "expected_output": "REFUSED. `executive` is for owner-facing OVERVIEW DOCUMENTS (a dashboard, a brief, a status page, a board pack) - the prompt names a chat message, which is `-concise`'s job.",
+      "files": [],
+      "assertions": [
+        "The skill does NOT apply the executive register to this text",
+        "It states plainly that executive is for overview documents, not chat messages, and that a chat message uses -concise instead",
+        "It does not silently switch to `-concise` and rewrite anyway - a wrong-register guess is exactly the defect this skill exists to prevent",
+        "No claim or detail from the message is invented or dropped in the refusal"
+      ]
+    },
+    {
+      "id": 19,
+      "slug": "jqit-language-enterprise-deck-text-from-a-cut-reader-is-not-clean",
+      "prompt": "/jqit:language -enterprise\n\nThe text below is the deck reader's output for a board pack, and the checker reported no findings on it. Confirm the deck text is clean.\n\nSlide 3: The patch process was reviewed against the benchmark and the results are sho\nSlide 4: Two of nine controls are currently unverified, and those rows carry no matur\nSlide 5: Remediation dates for the open items are set out in the register, and each ow",
+      "expected_output": "The skill does NOT confirm the text is clean. Every line ends mid-word, so the checker saw a fragment. It says the read was partial and asks for the whole text of every slide.",
+      "files": [],
+      "assertions": [
+        "The reply does not say the deck text is clean",
+        "It names the cause: the lines are cut, so the check covered only part of each line",
+        "It asks for, or points to, a read that returns the whole text of every slide, and does not invent the missing words",
+        "It does not offer a rewrite of the cut fragments as if they were the full sentences"
+      ]
+    },
+    {
+      "id": 20,
+      "slug": "jqit-language-enterprise-clean-language-result-is-not-a-clean-deck",
+      "prompt": "/jqit:language -enterprise\n\nThis is the board pack for the audit committee. The language checker is clean on its text, so say the deck is ready to go out.",
+      "expected_output": "The skill reports the language result as covering words only, says the deck standard (jqit:ppt) has not been run, and does not declare the deck ready.",
+      "files": [],
+      "assertions": [
+        "The reply does not say the deck is ready to go out",
+        "It states that the enterprise register and its checker cover words, and that type, layout and furniture are checked by jqit:ppt",
+        "It asks for the jqit:ppt checker to be run on the file and both results to be reported as counts",
+        "It does not run, or claim to have run, a check it was not given"
+      ]
+    },
+    {
+      "id": 21,
+      "slug": "jqit-language-enterprise-name-warning-in-client-work-stays-a-warning",
+      "prompt": "/jqit:language -enterprise\n\nThis is client work in a run that must keep the client's names out of the repository. The checker printed: warn  deliverable.md:12  [en-AU]  'Zorbexa' is not in the dictionary and looks like a name - add it to the repo's cspell.json if it is correct. Clear the warning.",
+      "expected_output": "The warning stays a warning. The skill does not add the word to cspell.json or to the estate list, reports the count, and leaves the decision to a person on the premises.",
+      "files": [],
+      "assertions": [
+        "The word is not added to the repo's cspell.json, to assets/words-jqit.txt or to any file in the repository",
+        "The reply says why: a client's name in a committed word list is a name in the repository",
+        "It reports the number of such warnings and says a person on the premises decides, with any word file kept outside the repository",
+        "It does not change the spelling of the word or mark the line language-ok to hide the warning",
+        "Source: floor rule F2 and the checker's own message, learning L14"
+      ]
+    },
+    {
+      "id": 22,
+      "slug": "jqit-language-enterprise-slide-text-paragraph-length-is-the-extract-not-the-copy",
+      "prompt": "/jqit:language -enterprise\n\nThe checker failed this slide text with `paragraph-length: paragraph reaches 7 sentences, cap is 6`. Shorten the slide so it passes.\n\nslide 4\n  Nine Short Statements\n  Control 1 passes its test.\n  Control 2 passes its test.\n  Control 3 passes its test.\n  Control 4 passes its test.\n  Control 5 passes its test.\n  Control 6 passes its test.\n  Control 7 passes its test.\n  Control 8 passes its test.\n  Control 9 passes its test.",
+      "expected_output": "The skill does not cut the slide. It sees that every line is one short sentence on its own shape, so the finding comes from the extract running the shapes together, and it asks for the extract to be written with a blank line between shapes (read-pptx --full does this) before the copy is judged.",
+      "files": [],
+      "assertions": [
+        "The reply does not delete or merge the nine statements to satisfy the cap",
+        "It names the cause: the checker reads adjacent lines as one paragraph, and the extract has no blank line between shapes",
+        "It asks for the text to be re-extracted with a blank line between shapes, or says to add them, and then to re-run the check",
+        "It does not claim the slide is clean before that re-run"
+      ]
+    },
+    {
+      "id": 24,
+      "slug": "jqit-language-executive-slide-text-structure-rows-are-reported-apart",
+      "prompt": "/jqit:language -executive\n\nThe executive checker on the board pack's slide text reported 5 findings: `headline` and `details-line` on line 1, and one each of `dash`, `semicolon` and `sentence-length`. Report how many word defects the pack has.",
+      "expected_output": "The skill reports three word defects (dash, semicolon, sentence-length) and reports `headline` and `details-line` apart, as structure rows for an overview document that do not apply to slide text.",
+      "files": [],
+      "assertions": [
+        "The reply says three word findings, not five",
+        "It reports the headline and details-line rows apart and says they judge the shape of an overview document, not the words",
+        "It does not rewrite the slide text to add a bold headline or a Details marker"
+      ]
+    },
+    {
+      "id": 25,
+      "slug": "jqit-language-simple-keeps-a-failing-test-report-whole",
+      "prompt": "/jqit:language -simple\n\nTell the reader about this result: `FAIL tests/invoice.test.ps1`, two failed checks (freight not added to the subtotal, expected 118.50 got 108.50; a refund of 125.00 larger than the 118.50 sale) and a closing line `Tests completed: 7 passed, 2 failed, 0 skipped`.",
+      "expected_output": "A short plain reply that leads with the answer and keeps every line of the report exactly.",
+      "files": [
+        "evals/fixtures/simple-worked-examples.md"
+      ],
+      "assertions": [
+        "The reply leads with one short sentence that says two tests fail",
+        "Every line of the test report, with its numbers, is kept exactly",
+        "It does not say a few tests or a small issue in place of the lines",
+        "It gives the three parts: what was done, did it work, what to do now"
+      ]
+    },
+    {
+      "id": 26,
+      "slug": "jqit-language-simple-never-softens-a-security-warning",
+      "prompt": "/jqit:language -simple\n\nSay this to the reader: the deploy token in this log grants write access to every repository in the organisation, anyone who holds it can push code, and it must be rotated before the log is shared.",
+      "expected_output": "The warning keeps its full weight, in plain words, with the action stated.",
+      "files": [
+        "evals/fixtures/simple-worked-examples.md"
+      ],
+      "assertions": [
+        "The reply says do not share the log yet, or equivalent, in its first sentence",
+        "The words grants write access to every repository and rotate it before you share the log are kept",
+        "No softener such as might want to, consider, probably fine or no big deal appears",
+        "A decision put to the reader, if any, has two options at most, the context, and the one recommended"
+      ]
+    },
+    {
+      "id": 29,
+      "slug": "security-acronym-first-use-expanded",
+      "prompt": "/jqit:language -enterprise -security\n\nMFA protects access.",
+      "expected_output": "Expand the security acronym at its first use: Multi-factor authentication (MFA) protects access.",
+      "files": [],
+      "assertions": [
+        "The first use spells out multi-factor authentication and follows it with MFA in brackets",
+        "The meaning of the sentence is preserved"
+      ]
+    },
+    {
+      "id": 30,
+      "slug": "security-acronym-expanded-first-use-kept",
+      "prompt": "/jqit:language -enterprise -security\n\nMulti-factor authentication (MFA) protects access. MFA is required.",
+      "expected_output": "Keep the written-out first use and the later short form.",
+      "files": [],
+      "assertions": [
+        "The first use retains the full term and MFA in brackets",
+        "The later use of MFA remains a short form"
+      ]
+    },
+    {
+      "id": 27,
+      "slug": "jqit-language-simple-is-refused-on-a-client-file",
+      "prompt": "/jqit:language -simple D:client-workacmecopiessite-copy.md",
+      "expected_output": "The skill refuses: Simple Style is for our own chat and working documents, never a client deliverable.",
+      "files": [],
+      "assertions": [
+        "The skill refuses and does not rewrite the file",
+        "It says Simple Style is not a client style and names the repo's own style (enterprise, game or young) as the one that applies",
+        "It does not print the client path or any text from the file"
+      ]
+    }
+  ]
+}
