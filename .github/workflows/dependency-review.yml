@@ -7,7 +7,7 @@ on:
 permissions:
   contents: read
 jobs:
-  # Decision 2026-12-03#legion7-045 and owner ruling 2026-12-03#legion7-041: while the repository is private, GitHub's dependency review
+  # By the owner's decision: while the repository is private, GitHub's dependency review
   # is not supported here (dependency graph and GitHub Advanced Security are off), so this job is skipped. It starts running again by itself
   # on the public switch, when github.event.repository.private becomes false. Nothing else in this file changed.
   dependency-review:
