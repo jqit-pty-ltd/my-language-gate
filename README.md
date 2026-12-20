@@ -23,11 +23,11 @@
 
 </div>
 
-**My Language Gate · by JQiT**
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://jqit.com.au/assets/logos/v1_8/wendy/wendy-primary-transparent-on-dark-symbol-tight.svg"><img src="https://jqit.com.au/assets/logos/v1_8/wendy/wendy-primary-transparent-on-light-symbol-tight.svg" height="28" align="absmiddle" alt=""></picture> **My Language Gate · by JQiT**
 
 ## The right voice for every reader.
 
-**Live** My Language Gate is a free, open-source writing tool. It rewrites or checks your text in the voice of the reader you pick.
+<img alt="Live" src="https://img.shields.io/badge/Live-2563EB?style=flat"> My Language Gate is a free, open-source writing tool. It rewrites or checks your text in the voice of the reader you pick.
 
 It keeps every fact, number and warning. A checker then tests the rules it can count, and you read the result.
 
