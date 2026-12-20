@@ -296,8 +296,39 @@ input[type=file]::file-selector-button:hover { border-color: var(--solid); }
 </header>
 <main>
 <section class="hero" aria-labelledby="h-page">
-<p class="kicker">Output and Writing Style</p>
-<h1 id="h-page">My Language Gate</h1>
+<p class="kicker">My Language Gate</p>
+<h1 id="h-page">The right voice for every reader.</h1>
+<div id="local-note" class="lead">
+<p>
+<strong>Data handling: this page never sees your text.</strong>
+</p>
+<ul>
+<li>The page gives one prompt for each style. You paste it into your own chat assistant.</li>
+<li>The page holds no files and sends nothing.</li>
+<li>The page stores nothing.</li>
+</ul>
+</div>
+</section>
+
+<fieldset class="modes kinds">
+<legend>Choose how to work</legend>
+<label class="mode-card">
+<input type="radio" name="kind" id="kind-prompt" value="prompt" checked> <span class="mode-t">Prompt mode</span>
+<span class="mode-d">Choose a style, copy its prompt and paste it into your own chat assistant. The page holds no files.</span>
+</label>
+<div class="mode-card off" aria-disabled="true">
+<input type="radio" name="kind" id="kind-skill" value="skill" disabled aria-labelledby="kind-skill-name"> <div class="mode-text"><span class="mode-t" id="kind-skill-name">Skill mode <span class="lock">Private (Offline)</span></span>
+<span class="mode-d">Install the skill in Claude Code or Codex in one step. It rewrites and checks your files on your own computer.</span>
+<a class="dl" href="https://github.com/jqit-pty-ltd/my-language-gate#install">Install Skill - Private (Offline)</a></div>
+</div>
+</fieldset>
+
+<ol class="flow" aria-label="How it works">
+<li data-mode="prompt"><span class="flow-n">01</span><span class="flow-t">Choose a Style</span></li>
+<li class="flow-arrow" data-mode="prompt" aria-hidden="true"></li>
+<li data-mode="prompt"><span class="flow-n">02</span><span class="flow-t">Copy the Prompt</span></li>
+</ol>
+
 <div class="lead">
 <p>
 <strong>Set the output style and the writing style of any AI chat session.</strong>
@@ -313,7 +344,6 @@ input[type=file]::file-selector-button:hover { border-color: var(--solid); }
 <p>The prompt cannot prove that the assistant did. Only the checker script proves it.</p>
 <p class="note">This page works offline. It makes no request and it stores nothing.</p>
 </div>
-</section>
 
 <section class="step" aria-labelledby="h-enterprise">
 <header class="step-head">
