@@ -1,0 +1,26 @@
+# platform-tokens: exact spellings that someone else fixed, which the en-AU check must let through.
+#
+# WHAT BELONGS HERE. A token whose spelling belongs to a platform vendor, not to us: the Windows ACL
+# right and inheritance names. ADF 1.1 Rule 1 says the en-AU rule governs the words WE write, and a
+# platform token keeps the spelling someone else fixed. `Synchronize` is the name Microsoft gives an
+# access right, and flagwords-en-au.txt would otherwise turn it back into `synchronise`.
+#
+# CASE-SENSITIVE, and that is the whole design. A token passes only when it is spelled exactly as
+# written here. There is no blanket case rule: lower-case `synchronize` in prose still fails and is
+# named as `synchronise`, because this list exempts only the exact spelling it holds. The checker
+# reads this file before its flag test, and a word that sits on both this list and the flag list is
+# not a conflict (an exact match only, and a different capitalisation on words-jqit.txt still is).
+#
+# WHAT DOES NOT BELONG HERE. An American spelling of an ordinary word - that stays a defect to fix.
+# A term of art that is merely unknown to the dictionary goes on words-jqit.txt instead.
+#
+# One token per line: letters and digits only, no spaces. A malformed line is a refusal (exit 2),
+# never a silent skip. Comment lines start with #.
+
+Synchronize
+ReadAndExecute
+CreateFiles
+WriteData
+FullControl
+ObjectInherit
+InheritOnly
