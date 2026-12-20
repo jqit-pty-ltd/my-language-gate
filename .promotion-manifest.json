@@ -1,0 +1,183 @@
+{
+  "target": "my-language-gate",
+  "version": "0.3.0",
+  "promoted": "2026-12-20",
+  "files": [
+    {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "path": "LEARNINGS.md"
+    },
+    {
+      "sha256": "747499f3e19bb100252f58022f72baec4a3c54d0de021d616e1de117365e7066",
+      "path": "SKILL.md"
+    },
+    {
+      "sha256": "ce0b662b4015e6c38f9331028b6b2ea3f1c08c9608c173456bec95b5e046dc8a",
+      "path": "assets/flagwords-en-au.txt"
+    },
+    {
+      "sha256": "8fba2a1f89c38f805d692ba1013339e02ddb7323cbacfe1fc7fea515db9e3f5a",
+      "path": "assets/platform-tokens.txt"
+    },
+    {
+      "sha256": "1323da84bf51b087b229729d912f24f502864790f6abca316a354fc785763f5f",
+      "path": "evals/evals.json"
+    },
+    {
+      "sha256": "672f3d36fcd176e593cc27748f426a07e9b7dbb9b1806c969140a17fead73d73",
+      "path": "evals/fixtures/concise-worked-example.md"
+    },
+    {
+      "sha256": "6142956f6020afbb90cd4ca3d412a3e9d091b27b318ce10518e4d08ab50baf0f",
+      "path": "evals/fixtures/simple-worked-examples.md"
+    },
+    {
+      "sha256": "ea31d46db956722182e0e76914a32b8377b4b8e71caa341946c9a90cb5003911",
+      "path": "package-lock.json"
+    },
+    {
+      "sha256": "c8106f6d7d24fd46b595e4aa488f1050dc9a41785b1a7b6e1778ddc0340b506f",
+      "path": "package.json"
+    },
+    {
+      "sha256": "3b88e64f4efb28e3b84495913a38827e6abac9322477a3107e71684acf133ded",
+      "path": "page/build-page.mjs"
+    },
+    {
+      "sha256": "8241220274de6354ddb2a3d3e43f09276db514e2ffd3a42cd2734df475f57abb",
+      "path": "page/language-prompts.html"
+    },
+    {
+      "sha256": "c655a952a5bbce5e3591fb598c091438c12d5da3dfd66e2cb2331dd4af7c29e6",
+      "path": "page/page.selftest.mjs"
+    },
+    {
+      "sha256": "8b7a9c8ff0db080ee9a4b5930fbca526e90102d53433a3a22304af1730959e1a",
+      "path": "page/qr.mjs"
+    },
+    {
+      "sha256": "5d3fe8f08a35fc61c0fc728fada3b52583eb75a6e301a7e2a9de561d009652ca",
+      "path": "page/qr.selftest.mjs"
+    },
+    {
+      "sha256": "d915cc95d6ca8f47ae297713ed46d4e5c5d99ddd29fc3c61e263bdf305f2b5b0",
+      "path": "product-version.txt"
+    },
+    {
+      "sha256": "bf84d842198cb82ac0f7675daf7024ff5b4fc41539a7a9fdbab791a13f0a7e59",
+      "path": "references/checker-coverage.md"
+    },
+    {
+      "sha256": "868e5e89e362a202117acb0b6feadfe97c4df4c9836b5b8ae6a439976bf40535",
+      "path": "references/concise.md"
+    },
+    {
+      "sha256": "a8dc3575f6fab5b32f08758c59d9bb969cfa27edf5eb9b79fff6b1a5416afe5b",
+      "path": "references/deterministic-subset.md"
+    },
+    {
+      "sha256": "2c2d85b63617e80af42b44f042379d4eb25c2048ec5028926c09b79c94d61343",
+      "path": "references/eli5.md"
+    },
+    {
+      "sha256": "399c8d7e6653f09836cd78ad1962fc452253aa5767b9c22847bcfc94ec5fd512",
+      "path": "references/enterprise.md"
+    },
+    {
+      "sha256": "0b06fc8220c5232ae4ce4f86fe70c4045aa236f90886dedd7ab3efe70d577462",
+      "path": "references/executive.md"
+    },
+    {
+      "sha256": "1ceec7d40194a4de65c4c8e170218338e252c8d5e42b5fa7e9f51d046dd3113e",
+      "path": "references/game.md"
+    },
+    {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "path": "references/gotchas.md"
+    },
+    {
+      "sha256": "d9fb7a1c5177302f90575df495f6113ca0a5bee042b0794353a0dd1d8c4fe2d7",
+      "path": "references/layers/security.md"
+    },
+    {
+      "sha256": "ad29081fb0512f803c1a459dec396a76562a709847412d00b72bc1fd278bdfc8",
+      "path": "references/own-library.md"
+    },
+    {
+      "sha256": "d6fbdb02d0c55618dc46da5610b29bdafe681dae0039fb5af1eeed1fdaef0614",
+      "path": "references/provenance-and-portability.md"
+    },
+    {
+      "sha256": "3b99dcb4831d2a9c8c2c965cf71dc25da489f626913f04c033a625a5a3a32f10",
+      "path": "references/running-the-checker.md"
+    },
+    {
+      "sha256": "e6ab1ec44af34a5bdcdec0d4cce78b3a2f43ec9b454a867267b1f022cd4bd566",
+      "path": "references/star-line.md"
+    },
+    {
+      "sha256": "8f74212f2441aa8588cd006316e8fb9e89a1fd160a43191e34d72639d954f066",
+      "path": "references/young.md"
+    },
+    {
+      "sha256": "2700a34965f87fe87eda6c253593bfbd730d6138bbc29464f07cff231a5eb068",
+      "path": "release-notes/0.2.md"
+    },
+    {
+      "sha256": "34211e9b9a339b3b412eb71626b9f05e3b7f502bef4d4ba44295215cbca5af3d",
+      "path": "release-notes/0.3.0.md"
+    },
+    {
+      "sha256": "d0ae8c87ef442e70d216d9eac4e0a474a70682fbfba59e44d5097765d91c04c6",
+      "path": "scripts/check-language.ps1"
+    },
+    {
+      "sha256": "aa1a306040f15924de859a16560b1d04592386df8f22012ce00105089db9d793",
+      "path": "scripts/check-language.selftest.ps1"
+    },
+    {
+      "sha256": "d2b68de8faeac2f7756e8c6e6fdcdf8572d91a2cbe69f8712e30315b0b5349a1",
+      "path": "scripts/gen-wrapper.mjs"
+    },
+    {
+      "sha256": "5207986c5fbcfb6cad0a9cbe28009e531c593eacae8f93f42c610a0511f778bc",
+      "path": "scripts/internal-scan-clean.selftest.ps1"
+    },
+    {
+      "sha256": "73e8f609972900dd75cbb10477be82ce0fdaced65c255deb82c47c824074e45d",
+      "path": "scripts/make-prompt.ps1"
+    },
+    {
+      "sha256": "ef033cb76600d2e31c7e1a8a3f9d4d2268fd540da966860e7ae909049a2b717a",
+      "path": "scripts/make-prompt.selftest.ps1"
+    },
+    {
+      "sha256": "086d102cec643fd3cd9c2fb71f0842c2f5d42f5e37648ae23d7e6eee22943de4",
+      "path": "scripts/spell-check.mjs"
+    },
+    {
+      "sha256": "35707880c8020395379caada6395a67daedf4c04478bb1e3f190000d5c06cbae",
+      "path": "scripts/spell-check.selftest.mjs"
+    },
+    {
+      "sha256": "31d693b23e735f69065aefe2e723dfb45a3335c5736348823bd56f0745cbad0e",
+      "path": "scripts/star-prompt.selftest.ps1"
+    },
+    {
+      "sha256": "ee1838ef5ec9b6501a25e9d599041b04e2132600a8779f009bbe31600c12234b",
+      "path": "scripts/selftest-guard.ps1"
+    },
+    {
+      "sha256": "44532c436b4cbff7625118b06ddb2db524a0ccf288eddbf7bcba199519d17cb3",
+      "path": "CHANGELOG.md"
+    }
+  ],
+  "publicOwn": [
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "SECURITY.md",
+    ".gitignore",
+    ".github/**"
+  ]
+}

@@ -1,0 +1,119 @@
+# flagwords-en-au: the US spellings a DICTIONARY cannot see, and their en-AU replacements.
+#
+# WHY THIS FILE EXISTS, measured 2026-09-04 (C128). A dictionary flags NON-WORDS. Roughly two thirds
+# of the US/AU pairs are non-words in en-AU and the @cspell/dict-en-au trie rejects them on its own:
+# `organize`, `colour`'s counterpart `color`, `behavior`, `center`, `defense`, `traveling` and 79
+# others need no entry here and deliberately have none. The remaining third are REAL WORDS that the
+# trie accepts, so no dictionary of any quality would ever report them. Examples are `organization`, `catalog`,
+# `gray`, `analog`, `authorised`'s counterpart `authorized`. Those are forbidden words, not unknown
+# ones, and this is the list of them.
+#
+# Format: one pair per line, `us>au`. The right-hand side is offered as the first suggestion.
+#
+# WHAT IS DELIBERATELY ABSENT, and why. Each of these was measured as invisible to the dictionary
+# and then REJECTED for the list, because flagging it would fire on correct Australian English:
+#   program    the standard en-AU form in government and technical writing, and `programme` is not ours
+#   check      an ordinary verb (check the box) long before it is a `cheque`
+#   draft      an ordinary noun (a draft document) long before it is a `draught`
+#   disk       standard for computer storage, and `disc` is the optical/anatomical sense
+#   story      an ordinary noun, and a user story, and `storey` is only the floor of a building
+#   curb       an ordinary verb (curb the risk), and `kerb` is only the edge of a road
+#   tire       an ordinary verb (tire out), and `tyre` is only the wheel
+#   meter      correct for a measuring device, and this estate ships `task-meter.ps1`
+#   inquiry    the standard en-AU form for a formal inquiry, and `enquiry` is not more correct
+#   judgment   the standard form in legal writing, which GRC copy is full of
+#   artifact   a build artifact and a GitHub artifact are the estate's own terms of art
+#   license    correct as the VERB. Only the noun is `licence`, and no word list can tell them apart
+#   toward     acceptable en-AU alongside `towards`, and neither is an error
+#   medieval   the modern standard, and `mediaeval` is an archaism we do not impose
+#   sulfur     the IUPAC form, and chemistry is not ours to overrule
+#
+# A term this list gets wrong is fixed HERE, in a PR that says why, and never by adding an exception in
+# the file that tripped over it.
+
+organization>organisation
+organizations>organisations
+organizational>organisational
+customization>customisation
+recognize>recognise
+analyze>analyse
+authorize>authorise
+authorized>authorised
+authorization>authorisation
+synchronize>synchronise
+initialize>initialise
+utilization>utilisation
+decentralized>decentralised
+virtualization>virtualisation
+tokenization>tokenisation
+anonymize>anonymise
+anonymized>anonymised
+finalize>finalise
+colorize>colourise
+behaviors>behaviours
+honor>honour
+honorable>honourable
+savior>saviour
+centers>centres
+catalog>catalogue
+catalogs>catalogues
+dialog>dialogue
+analog>analogue
+analogs>analogues
+canceled>cancelled
+labeling>labelling
+fulfill>fulfil
+fulfills>fulfils
+gray>grey
+aluminum>aluminium
+mold>mould
+esthetic>aesthetic
+fetus>foetus
+anemia>anaemia
+
+# --- Caught by the dictionary already, listed here only so the SUGGESTION is right (measured
+# 2026-09-04). The dictionary rejects all 40 of these on its own, so detection was never the
+# problem. The problem is what it offers instead: for `recognized` the first suggestion was
+# `recognize`, for `analyzed` it was `analyze`, and for `color` it was `colo`. A checker whose
+# top suggestion is another American spelling teaches the wrong fix, so each of these names its
+# replacement explicitly. 136 other pairs already suggest correctly and are deliberately absent. ---
+recognized>recognised
+recognizes>recognises
+analyzed>analysed
+analyzes>analyses
+analyzer>analyser
+authorizes>authorises
+unauthorized>unauthorised
+synchronizes>synchronises
+synchronized>synchronised
+initializes>initialises
+initialized>initialised
+customizations>customisations
+summarizes>summarises
+sanitization>sanitisation
+anonymization>anonymisation
+finalized>finalised
+color>colour
+colors>colours
+behavior>behaviour
+neighbor>neighbour
+vigor>vigour
+armor>armour
+flavor>flavour
+honors>honours
+saviors>saviours
+centering>centring
+dialogs>dialogues
+monolog>monologue
+traveler>traveller
+fueled>fuelled
+pretense>pretence
+grayed>greyed
+grayscale>greyscale
+moldy>mouldy
+molded>moulded
+plow>plough
+jewelry>jewellery
+mustache>moustache
+pajamas>pyjamas
+smolder>smoulder
