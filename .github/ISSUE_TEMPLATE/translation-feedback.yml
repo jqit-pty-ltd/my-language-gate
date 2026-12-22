@@ -1,0 +1,52 @@
+name: Translation feedback
+description: Tell us about a Simplified Chinese translation that went wrong.
+title: "Translation feedback: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for telling us about a translation problem.
+
+        Please do not paste a customer document or any private or company data here. Make up a short example, or copy a few words that are not sensitive.
+
+  - type: input
+    id: language
+    attributes:
+      label: Language
+      description: The language of the text you translated.
+      value: Simplified Chinese
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: My Language Gate version
+      description: The version the skill shows, for example 0.4.1.
+      placeholder: "0.4.1"
+    validations:
+      required: true
+
+  - type: textarea
+    id: excerpt
+    attributes:
+      label: Short example
+      description: A made-up or non-sensitive excerpt of the Chinese text, and the English translation you got.
+    validations:
+      required: true
+
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What was wrong
+      description: Tell us what the English got wrong, in your own words.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+      description: Tell us what the English should have said.
+    validations:
+      required: true
