@@ -79,11 +79,11 @@ curl -fsSL https://github.com/jqit-pty-ltd/my-language-gate/releases/latest/down
 <details>
 <summary>Claude app</summary>
 
-Download `mylg-0.4.1.zip` from the [0.4.1 release](https://github.com/jqit-pty-ltd/my-language-gate/releases/tag/v0.4.1). Upload it on the app's skill upload screen. It is one folder, `mylg`, with `SKILL.md` at its top.
+Download the zip, named `mylg-` and the version, from the [latest release](https://github.com/jqit-pty-ltd/my-language-gate/releases/latest). Upload it on the app's skill upload screen. It is one folder, `mylg`, with `SKILL.md` at its top.
 
 </details>
 
-Want to check the script first? Download it from the [release page](https://github.com/jqit-pty-ltd/my-language-gate/releases/tag/v0.4.1). Compare its SHA-256 with the `SHA256SUMS` list there. Then run it.
+Want to check the script first? Download it from the [release page](https://github.com/jqit-pty-ltd/my-language-gate/releases/latest). Compare its SHA-256 with the `SHA256SUMS` list there. Then run it.
 
 ### 2. Choose a style
 
