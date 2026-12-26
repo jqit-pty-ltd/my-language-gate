@@ -154,7 +154,7 @@ Read the whole output on every run. A filter on the output has swallowed a real 
 
 ## Not for
 
-It also translates Simplified Chinese documents into English. It is not a code tool and does not suit internal prose that you write for yourself, such as task notes or commit messages.
+This is not a code tool, and the only translation it does is from Simplified Chinese into English. It never decides what to say. It also does not suit internal prose that you write for yourself, such as task notes or commit messages.
 
 ## Attribution and licence
 
