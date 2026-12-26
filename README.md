@@ -62,7 +62,7 @@ Install it for Claude Code and Codex in one step.
 <summary>Windows (PowerShell)</summary>
 
 ```powershell
-irm https://github.com/jqit-pty-ltd/my-language-gate/releases/download/v0.3.0/install.ps1 | iex
+irm https://github.com/jqit-pty-ltd/my-language-gate/releases/latest/download/install.ps1 | iex
 ```
 
 </details>
@@ -71,7 +71,7 @@ irm https://github.com/jqit-pty-ltd/my-language-gate/releases/download/v0.3.0/in
 <summary>macOS and Linux</summary>
 
 ```sh
-curl -fsSL https://github.com/jqit-pty-ltd/my-language-gate/releases/download/v0.3.0/install.sh | sh
+curl -fsSL https://github.com/jqit-pty-ltd/my-language-gate/releases/latest/download/install.sh | sh
 ```
 
 </details>
@@ -79,11 +79,11 @@ curl -fsSL https://github.com/jqit-pty-ltd/my-language-gate/releases/download/v0
 <details>
 <summary>Claude app</summary>
 
-Download `language-0.3.0.zip` from the [0.3.0 release](https://github.com/jqit-pty-ltd/my-language-gate/releases/tag/v0.3.0). Upload it on the app's skill upload screen. It is one folder, `language`, with `SKILL.md` at its top.
+Download the zip, named `mylg-` and the version, from the [latest release](https://github.com/jqit-pty-ltd/my-language-gate/releases/latest). Upload it on the app's skill upload screen. It is one folder, `mylg`, with `SKILL.md` at its top.
 
 </details>
 
-Want to check the script first? Download it from the [release page](https://github.com/jqit-pty-ltd/my-language-gate/releases/tag/v0.3.0). Compare its SHA-256 with the `SHA256SUMS` list there. Then run it.
+Want to check the script first? Download it from the [release page](https://github.com/jqit-pty-ltd/my-language-gate/releases/latest). Compare its SHA-256 with the `SHA256SUMS` list there. Then run it.
 
 ### 2. Choose a style
 
@@ -144,7 +144,7 @@ The page is static and works offline. It makes no network request and stores not
 
 ### Run the checker
 
-The checker needs PowerShell 7.6 or later.
+The checker needs Windows PowerShell 5.1 or PowerShell 7.
 
 ```
 pwsh -File scripts/check-language.ps1 -Persona enterprise -Path <file> -ListText
@@ -154,7 +154,7 @@ Read the whole output on every run. A filter on the output has swallowed a real 
 
 ## Not for
 
-This is not a translator and not a code tool. It never decides what to say. It also does not suit internal prose that you write for yourself, such as task notes or commit messages.
+This is not a code tool, and the only translation it does is from Simplified Chinese into English. It never decides what to say. It also does not suit internal prose that you write for yourself, such as task notes or commit messages.
 
 ## Attribution and licence
 
