@@ -12,7 +12,7 @@
     "selftest": "node scripts/spell-check.selftest.mjs"
   },
   "dependencies": {
-    "@cspell/dict-en-au": "1.1.24",
-    "cspell-lib": "10.2.2"
+    "@cspell/dict-en-au": "1.1.34",
+    "cspell-lib": "10.7.0"
   }
 }
