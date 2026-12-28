@@ -35,7 +35,7 @@ It keeps every fact, number and warning. A checker then tests the rules it can c
 - Six styles, one for each kind of reader.
 - Open source, under the MIT licence.
 
-<img src="https://jqit.com.au/assets/imagery/hero/language-gate-terminal.gif" alt="Animated terminal, my language gate: $ /mylg -enterprise proposal.docx; 01 style · enterprise, from your flag OK; 02 reads the enterprise rules · your glossary, if any OK; 03 rewrites to a new copy · your original stays OK; 04 checks the rewrite · spelling, phrases, punctuation OK; 05 lists what only you can judge · tone, passive voice OK; ✓ your rewrite is ready · 0 findings">
+<img src="https://jqit.com.au/assets/imagery/hero/language-gate-terminal.gif" alt="Animated terminal, my language gate: $ /jqit:language -enterprise proposal.docx; 01 style · enterprise, from your flag OK; 02 reads the enterprise rules · your glossary, if any OK; 03 rewrites to a new copy · your original stays OK; 04 checks the rewrite · spelling, phrases, punctuation OK; 05 lists what only you can judge · tone, passive voice OK; ✓ your rewrite is ready · 0 findings">
 
 *Our own drawing of the skill in use. Real output may differ.*
 <!-- language-gate-hero:end -->
@@ -161,3 +161,5 @@ This is not a code tool, and the only translation it does is from Simplified Chi
 The pattern catalogue comes from the `humanizer` skill by blader (MIT). That skill is based on the Wikipedia page [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing). The sentence mechanics are the rules of ASD-STE100 (Simplified Technical English), not its dictionary. The full list is in [NOTICE](NOTICE).
 
 My Language Gate is released under the [MIT licence](LICENSE).
+
+Made by [JQiT](https://jqit.com.au/) · [JQiT on GitHub](https://github.com/jqit-pty-ltd).
