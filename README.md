@@ -144,13 +144,66 @@ The page is static and works offline. It makes no network request and stores not
 
 ### Run the checker
 
-The checker needs PowerShell 7.6 or later.
+The checker runs on Windows PowerShell 5.1 or PowerShell 7.
 
 ```
 pwsh -File scripts/check-language.ps1 -Persona enterprise -Path <file> -ListText
 ```
 
 Read the whole output on every run. A filter on the output has swallowed a real finding before.
+
+## Use the checker without an AI tool
+
+You do not need an AI tool to use the checker. It is a PowerShell script, and it runs on your own computer on its own.
+
+### Get the checker
+
+Download `language-0.3.0.zip` from the [0.3.0 release](https://github.com/jqit-pty-ltd/my-language-gate/releases/tag/v0.3.0), or go straight to the [file](https://github.com/jqit-pty-ltd/my-language-gate/releases/download/v0.3.0/language-0.3.0.zip). Unzip it. It makes one folder, `language`. The checker is `scripts/check-language.ps1` inside that folder.
+
+To be sure the file is the one we published, compare its SHA-256 with the `SHA256SUMS` list on the release page.
+
+### PowerShell 7
+
+The checker runs on Windows PowerShell 5.1 or PowerShell 7. Windows PowerShell 5.1 comes with Windows. The commands below use `pwsh`, the name of PowerShell 7.
+
+To see whether you have PowerShell 7, open a terminal and type `pwsh -v`. If it prints a line that starts with PowerShell 7, you have it. If the terminal does not know `pwsh`, install PowerShell 7 from the [Microsoft install page](https://learn.microsoft.com/powershell/scripting/install/installing-powershell-on-windows).
+
+### Run the command
+
+Open PowerShell in the folder that holds the `language` folder. Put your file in the `language` folder too, or give its full path. Then type these lines, and change `my-text.md` to the name of your file.
+
+```powershell
+cd language
+pwsh -File `
+scripts/check-language.ps1 `
+-Persona enterprise `
+-Path my-text.md -ListText
+```
+
+The `-Persona enterprise` part sets the style the checker judges your file against. The `-ListText` part shows each finding with its line number.
+
+### What it prints
+
+A file with no faults ends with one line that starts with `OK`:
+
+- `OK check-language [enterprise]: 1 file(s), 0 warning(s), no failures.`
+
+The checker ends with exit code 0. Above the closing line it may print a few notes about its own rules.
+
+A line that starts with `warn` says the spelling dictionary did not run. The checker then checks spelling against a short list of words. The check still runs, and it still fails on a fault.
+
+A file with a fault prints one line for each fault. It ends with a closing line that starts with `x`.
+
+For a file that uses the American word `organize`, the output looks like this. In the line, `<your file>` stands for the full path of your file.
+
+- `FAIL  <your file>:3  [en-AU]  American spelling 'organize' - use -ise/-isation (en-AU)`
+- `x check-language [enterprise]: 1 finding(s) in 1 file(s).`
+
+The checker ends with exit code 1. Each line that starts with `::error` repeats a fault for a build log, so you can skip those. Fix each fault, then run the command again.
+
+### It checks, it does not rewrite
+
+The checker checks your file and does not rewrite it. It reads the file, prints what it finds, and leaves the file as it was. You make every change yourself.
 
 ## Not for
 
