@@ -3,16 +3,16 @@
 <h1 align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="logo-dark.svg">
-    <img src="logo.svg" height="96" align="middle" alt="">
-  </picture>
+    <img src="logo.svg" height="96" alt="">
+  </picture><br>
   My Language Gate
 </h1>
 
 <p align="center">
-  <a href="https://github.com/jqit-pty-ltd/my-language-gate/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/jqit-pty-ltd/my-language-gate?label=release&labelColor=0B0B14&color=7C3AED"></a>
-  <a href="LICENSE"><img alt="Licence: MIT" src="https://img.shields.io/badge/licence-MIT-5B21B6?labelColor=0B0B14"></a>
-  <a href="https://github.com/jqit-pty-ltd/my-secure-by-design"><img alt="Classification: Public" src="https://img.shields.io/badge/classification-Public-C4CAD6?labelColor=0B0B14"></a>
-  <a href="https://github.com/jqit-pty-ltd/my-language-gate"><img alt="GitHub stars" src="https://img.shields.io/github/stars/jqit-pty-ltd/my-language-gate?style=flat&label=stars&labelColor=0B0B14&color=2563EB"></a>
+  <a href="https://github.com/jqit-pty-ltd/my-language-gate/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/v/release/jqit-pty-ltd/my-language-gate?label=release&labelColor=F4F2FB&color=7C3AED" /><img alt="Release" src="https://img.shields.io/github/v/release/jqit-pty-ltd/my-language-gate?label=release&labelColor=0B0B14&color=7C3AED"></picture></a>
+  <a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/licence-MIT-5B21B6?labelColor=F4F2FB" /><img alt="Licence: MIT" src="https://img.shields.io/badge/licence-MIT-5B21B6?labelColor=0B0B14"></picture></a>
+  <a href="https://github.com/jqit-pty-ltd/my-secure-by-design"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/classification-Public-C4CAD6?labelColor=F4F2FB" /><img alt="Classification: Public" src="https://img.shields.io/badge/classification-Public-C4CAD6?labelColor=0B0B14"></picture></a>
+  <a href="https://github.com/jqit-pty-ltd/my-language-gate"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/stars/jqit-pty-ltd/my-language-gate?style=flat&label=stars&labelColor=F4F2FB&color=2563EB" /><img alt="GitHub stars" src="https://img.shields.io/github/stars/jqit-pty-ltd/my-language-gate?style=flat&label=stars&labelColor=0B0B14&color=2563EB"></picture></a>
   <a href="#install"><img alt="Works with Claude Code, Codex and the Claude app" src="https://img.shields.io/badge/Claude%20Code%20%7C%20Codex%20%7C%20Claude%20app-7C3AED"></a>
 </p>
 
@@ -59,7 +59,11 @@ irm https://github.com/jqit-pty-ltd/my-language-gate/releases/latest/download/in
 <summary>macOS and Linux</summary>
 
 ```sh
-curl -fsSL https://github.com/jqit-pty-ltd/my-language-gate/releases/latest/download/install.sh | sh
+curl -fsSL \
+https://github.com/jqit-pty-ltd/\
+my-language-gate/releases/\
+latest/download/install.sh \
+| sh
 ```
 
 </details>
@@ -132,10 +136,13 @@ The page is static and works offline. It makes no network request and stores not
 
 ### Run the checker
 
-The checker needs Windows PowerShell 5.1 or PowerShell 7.
+The checker needs Windows PowerShell 5.1 or PowerShell 7. Run this command in PowerShell.
 
-```
-pwsh -File scripts/check-language.ps1 -Persona enterprise -Path <file> -ListText
+```powershell
+pwsh -File `
+scripts/check-language.ps1 `
+-Persona enterprise `
+-Path <file> -ListText
 ```
 
 Read the whole output on every run. A filter on the output has swallowed a real finding before.
