@@ -20,7 +20,7 @@ Do not send a real password, key or private file. A made-up example is enough.
 
 ## What Happens Next
 
-We read every report and respond within 5 business days. We fix a real problem before we talk about it in public.
+We read every report and respond. We fix a real problem before we talk about it in public.
 
 ## Which Release Is Covered
 
